@@ -1,0 +1,1 @@
+![Abstract Model](https://raw2.github.com/G-Node/GCA-Web/master/doc/AbstractsModel.jpg)
