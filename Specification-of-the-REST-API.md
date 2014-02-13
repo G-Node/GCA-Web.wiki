@@ -2,28 +2,28 @@ An overall proposal: change 'conference' to 'event' (shorter).
 
 ## Conference interface
 ```
-POST    /conferences                              create new conference
-GET     /conferences                              list all conferences
-GET     /conferences/:id                          get an info about a certain conference
-DELETE  /conferences/:id                          archive a conference (delete?)
-POST    /conferences/:id/abstracts                create new abstract
-GET     /conferences/:id/abstracts                list abstracts from a certain conference
+POST    /conferences                    create new conference
+GET     /conferences                    list all conferences
+GET     /conferences/:id                get an info about a certain conference
+DELETE  /conferences/:id                archive a conference (delete?)
+POST    /conferences/:id/abstracts      create new abstract
+GET     /conferences/:id/abstracts      list abstracts from a certain conference
 ```
 
 ## Account interface (TBD with the securesocial.ws)
 ```
-GET     /account                                  list all accounts (e.g. to select user for sharing)
-GET     /account/:id                              get info about a certain account
-GET     /account/:id/abstracts                    get abstracts for a certain account
+GET     /account                        list all accounts (e.g. to select user for sharing)
+GET     /account/:id                    get info about a certain account
+GET     /account/:id/abstracts          get abstracts for a certain account
 # [...]
 ```
 
 ## Abstract interface
 ```
-GET     /abstracts/:id                            get a certain abstract
-PUT     /abstracts/:id                            update a certain abstract
-DELETE  /abstracts/:id                            delete a certain abstract
-POST    /abstracts/:id/files                      upload a file to an abstract
-GET     /abstracts/:id/files/:f_id                download a file from an abstract
-DELETE  /abstracts/:id/files/:f_id                delete a file from an abstract
+GET     /abstracts/:id                  get a certain abstract
+PUT     /abstracts/:id                  update a certain abstract
+DELETE  /abstracts/:id                  delete a certain abstract
+POST    /abstracts/:id/files            upload a file to an abstract
+GET     /abstracts/:id/files/:f_id      download a file from an abstract
+DELETE  /abstracts/:id/files/:f_id      delete a file from an abstract
 ```
