@@ -5,6 +5,7 @@ An overall proposal: change 'conference' to 'event' (shorter).
 POST    /conferences                    create new conference
 GET     /conferences                    list all conferences
 GET     /conferences/:id                get an info about a certain conference
+PUT     /conferences/:id                update info about a conference
 DELETE  /conferences/:id                archive a conference (delete?)
 POST    /conferences/:id/abstracts      create new abstract
 GET     /conferences/:id/abstracts      list abstracts from a certain conference
