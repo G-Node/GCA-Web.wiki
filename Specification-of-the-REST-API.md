@@ -50,3 +50,60 @@ An account:
 ```
 
 And an abstract:
+```json
+{
+    "id": "HNOPSADMHV", 
+    "title": "Web Data Storage ...", 
+    "topic": "Neural encoding and ...", 
+    "text": "Recent advancements in ...", 
+    "doi": "10.12751/test.23", 
+    "conflictOfInterest": "The authors declare that ...", 
+    "acknowledgements": "Supported by ...", 
+    "approved": true,
+    "published": true,
+    "figures": [
+        "http://hostname:port/abstract/id/files/fid1",
+        "http://hostname:port/abstract/id/files/fid2"
+    ],
+    "owners": [
+        "http://hostname:port/account/id1",
+        "http://hostname:port/account/id2",
+    ],
+    "authors": [
+        {
+            "mail": "example@example.com",
+            "first_name": "Robert",
+            "middle_name": null,
+            "last_name": "Bolson",
+            "correspondence": true
+        }, 
+        {
+            "mail": "example@example.com",
+            "first_name": "Freddy",
+            "middle_name": "Charles",
+            "last_name": "Krueger",
+            "correspondence": false
+        }
+    ],
+    "affiliations": [
+        {
+            "address": "Department ...",
+            "country": "Germany",
+            "department": "Biologie",
+            "name": "University ...",
+            "section": null
+        },
+        {
+            "address": "Department ...",
+            "country": "France",
+            "department": "CNS",
+            "name": "University ...",
+            "section": null
+        }
+    ],
+    "references": [
+        "G-Node Repository (http://g-node.github.com)",
+        "NEO I/O (http://neuralensemble.org/neo)"
+    ]
+}
+```
