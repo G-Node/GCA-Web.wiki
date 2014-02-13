@@ -1,6 +1,8 @@
 An overall proposal: change 'conference' to 'event' (shorter).
 
-## Conference interface
+## Interface definitions
+
+### Conference interface
 ```
 POST    /conferences                    create new conference
 GET     /conferences                    list all conferences
@@ -11,7 +13,7 @@ POST    /conferences/:id/abstracts      create new abstract
 GET     /conferences/:id/abstracts      list abstracts from a certain conference
 ```
 
-## Account interface (TBD with the securesocial.ws)
+### Account interface (TBD with the securesocial.ws)
 ```
 GET     /account                        list all accounts (e.g. to select user for sharing)
 GET     /account/:id                    get info about a certain account
@@ -19,7 +21,7 @@ GET     /account/:id/abstracts          get abstracts for a certain account
 # [...]
 ```
 
-## Abstract interface
+### Abstract interface
 ```
 GET     /abstracts/:id                  get a certain abstract
 PUT     /abstracts/:id                  update a certain abstract
@@ -28,3 +30,23 @@ POST    /abstracts/:id/files            upload a file to an abstract
 GET     /abstracts/:id/files/:f_id      download a file from an abstract
 DELETE  /abstracts/:id/files/:f_id      delete a file from an abstract
 ```
+
+## JSON examples
+
+A conference:
+```json
+{
+    "name": "Conference name",
+    "abstracts": "http://hostname:port/conferences/id/abstracts"
+}
+```
+
+An account:
+```json
+{
+    "mail": "example@example.com",
+    "abstracts": "http://hostname:port/account/id/abstracts"
+}
+```
+
+And an abstract:
