@@ -1,7 +1,7 @@
 #### Concepts
 
 - [[Redesign Draft]]
-- [[Spec REST-API]]
+- [[Specification of the REST API]]
 
 #### Other Stuff
 
