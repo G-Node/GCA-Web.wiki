@@ -1,5 +1,3 @@
-# Specification of the REST API
-
 An overall proposal: change 'conference' to 'event' (shorter).
 
 ## Conference interface
