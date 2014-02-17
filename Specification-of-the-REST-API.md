@@ -65,10 +65,7 @@ And an abstract:
         "http://hostname:port/abstract/id/files/fid1",
         "http://hostname:port/abstract/id/files/fid2"
     ],
-    "owners": [
-        "http://hostname:port/account/id1",
-        "http://hostname:port/account/id2",
-    ],
+    "owners": "http://hostname:port/abstract/id/owners",
     "authors": [
         {
             "mail": "example@example.com",
