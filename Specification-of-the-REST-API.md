@@ -33,26 +33,35 @@ DELETE  /abstracts/:id/files/:f_id      delete a file from an abstract
 
 ## JSON examples
 
-A conference:
+###Conference:
+
 ```json
 {
+    "uuid": "some-uuid",
     "name": "Conference name",
     "abstracts": "http://hostname:port/conferences/id/abstracts"
 }
 ```
 
-An account:
+###Account
+
 ```json
 {
+    "uuid": "some-uuid",
     "mail": "example@example.com",
     "abstracts": "http://hostname:port/account/id/abstracts"
 }
 ```
 
-And an abstract:
+###Abstract:
+
+TODO: 
+- Figures either embedded or as one single URL
+- References as embedded objects according to the model.
+
 ```json
 {
-    "id": "HNOPSADMHV", 
+    "uuid": "some-uuid", 
     "title": "Web Data Storage ...", 
     "topic": "Neural encoding and ...", 
     "text": "Recent advancements in ...", 
@@ -68,22 +77,27 @@ And an abstract:
     "owners": "http://hostname:port/abstract/id/owners",
     "authors": [
         {
+            "uuid": "some-uuid",
             "mail": "example@example.com",
             "first_name": "Robert",
             "middle_name": null,
             "last_name": "Bolson",
-            "correspondence": true
+            "correspondence": true,
+            "affiliations": ["some-uuid"]
         }, 
         {
+            "uuid": "some-uuid",
             "mail": "example@example.com",
             "first_name": "Freddy",
             "middle_name": "Charles",
             "last_name": "Krueger",
-            "correspondence": false
+            "correspondence": false,
+            "affiliations": ["some-uuid", "other-uuid",],
         }
     ],
     "affiliations": [
         {
+            "uuid": "some-uuid",
             "address": "Department ...",
             "country": "Germany",
             "department": "Biologie",
@@ -91,6 +105,7 @@ And an abstract:
             "section": null
         },
         {
+            "uuid": "some-uuid",
             "address": "Department ...",
             "country": "France",
             "department": "CNS",
