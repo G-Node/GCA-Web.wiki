@@ -2,33 +2,61 @@ An overall proposal: change 'conference' to 'event' (shorter).
 
 ## Interface definitions
 
-### Conference interface
 ```
-POST    /conferences                    create new conference
-GET     /conferences                    list all conferences
-GET     /conferences/:id                get an info about a certain conference
-PUT     /conferences/:id                update info about a conference
-DELETE  /conferences/:id                archive a conference (delete?)
-POST    /conferences/:id/abstracts      create new abstract
-GET     /conferences/:id/abstracts      list abstracts from a certain conference
-```
+# Home page
+GET         /                              controllers.Application.index
 
-### Account interface (TBD with the securesocial.ws)
-```
-GET     /account                        list all accounts (e.g. to select user for sharing)
-GET     /account/:id                    get info about a certain account
-GET     /account/:id/abstracts          get abstracts for a certain account
-# [...]
-```
+# Map static resources from the /public folder to the /assets URL path
+GET         /assets/*file                  controllers.Assets.at(path="/public", file)
 
-### Abstract interface
-```
-GET     /abstracts/:id                  get a certain abstract
-PUT     /abstracts/:id                  update a certain abstract
-DELETE  /abstracts/:id                  delete a certain abstract
-POST    /abstracts/:id/files            upload a file to an abstract
-GET     /abstracts/:id/files/:f_id      download a file from an abstract
-DELETE  /abstracts/:id/files/:f_id      delete a file from an abstract
+# Conference interface
+POST        /conferences                   controllers.Conferences.create()
+GET         /conferences                   controllers.Conferences.list()
+GET         /conferences/:id               controllers.Conferences.get(id: String)
+PUT         /conferences/:id               controllers.Conferences.update(id: String)
+DELETE      /conferences/:id               controllers.Conferences.delete(id: String)
+POST        /conferences/:id/abstracts     controllers.Abstracts.create(id: String)
+GET         /conferences/:id/abstracts     controllers.Abstracts.listByConference(id: String)
+PUT         /conferences/:id/owners        controllers.Conferences.setPermissions(id: String)
+GET         /conferences/:id/owners        controllers.Conferences.getPermissions(id: String)
+
+# Abstract interface
+GET         /abstracts/:id                 controllers.Abstracts.get(id: String)
+PUT         /abstracts/:id                 controllers.Abstracts.update(id: String)
+DELETE      /abstracts/:id                 controllers.Abstracts.delete(id: String)
+POST        /abstracts/:id/figure          controllers.Files.upload(id: String)
+GET         /abstracts/:id/figure          controllers.Files.download(id: String)
+DELETE      /abstracts/:id/figure          controllers.Files.delete(id: String)
+PUT         /abstracts/:id/owners          controllers.Abstracts.setPermissions(id: String)
+GET         /abstracts/:id/owners          controllers.Abstracts.getPermissions(id: String)
+
+# [...] maybe add more aliases
+
+# Account interface
+GET         /user                          controllers.Application.showUserInfo
+GET         /user/:id/abstracts            controllers.Abstracts.listByAccount(id: String)
+GET         /secret                        controllers.Application.showSecret
+
+# Login page
+GET         /login                         securesocial.controllers.LoginPage.login
+GET         /logout                        securesocial.controllers.LoginPage.logout
+
+# User Registration and password handling
+GET         /signup                        securesocial.controllers.Registration.startSignUp
+POST        /signup                        securesocial.controllers.Registration.handleStartSignUp
+GET         /signup/:token                 securesocial.controllers.Registration.signUp(token)
+POST        /signup/:token                 securesocial.controllers.Registration.handleSignUp(token)
+GET         /reset                         securesocial.controllers.Registration.startResetPassword
+POST        /reset                         securesocial.controllers.Registration.handleStartResetPassword
+GET         /reset/:token                  securesocial.controllers.Registration.resetPassword(token)
+POST        /reset/:token                  securesocial.controllers.Registration.handleResetPassword(token)
+GET         /password                      securesocial.controllers.PasswordChange.page
+POST        /password                      securesocial.controllers.PasswordChange.handlePasswordChange
+
+# Providers entry points
+GET         /authenticate/:provider        securesocial.controllers.ProviderController.authenticate(provider)
+POST        /authenticate/:provider        securesocial.controllers.ProviderController.authenticateByPost(provider)
+GET         /not-authorized                securesocial.controllers.ProviderController.notAuthorized
 ```
 
 ## JSON examples
@@ -43,7 +71,7 @@ DELETE  /abstracts/:id/files/:f_id      delete a file from an abstract
 }
 ```
 
-###Account
+###Account:
 
 ```json
 {
@@ -54,10 +82,6 @@ DELETE  /abstracts/:id/files/:f_id      delete a file from an abstract
 ```
 
 ###Abstract:
-
-TODO: 
-- Figures either embedded or as one single URL
-- References as embedded objects according to the model.
 
 ```json
 {
@@ -70,10 +94,12 @@ TODO:
     "acknowledgements": "Supported by ...", 
     "approved": true,
     "published": true,
-    "figures": [
-        "http://hostname:port/abstract/id/files/fid1",
-        "http://hostname:port/abstract/id/files/fid2"
-    ],
+    "figure": {
+        "uuid": "some-uuid",
+        "name": "filename",
+        "caption": "File description goes here..",
+        "file": "http://hostname:port/abstract/id/figure"
+    },
     "owners": "http://hostname:port/abstract/id/owners",
     "authors": [
         {
@@ -92,7 +118,7 @@ TODO:
             "middle_name": "Charles",
             "last_name": "Krueger",
             "correspondence": false,
-            "affiliations": ["some-uuid", "other-uuid",],
+            "affiliations": ["some-uuid", "other-uuid"],
         }
     ],
     "affiliations": [
@@ -114,8 +140,27 @@ TODO:
         }
     ],
     "references": [
-        "G-Node Repository (http://g-node.github.com)",
-        "NEO I/O (http://neuralensemble.org/neo)"
+        {
+            "authors": "G-Node",
+            "title": "G-Node Repository (http://g-node.github.com)",
+            "year": 2013,
+            "doi": null
+        },
+        {
+            "authors": "Neuralensemble",
+            "title": "NEO I/O (http://neuralensemble.org/neo)",
+            "year": 2013,
+            "doi": null
+        }
     ]
 }
+```
+
+###Owners
+
+```json
+[
+    "some-uuid",
+    "other-uuid"
+]
 ```
