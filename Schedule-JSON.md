@@ -2,8 +2,7 @@ This is a draft for the JSON format used to describe a conference schedule.
 
 ```javascript
 
-{
-    "events" : [
+[
         {   // this is an event
             "title" : "str",
             "subtitle" : "str",
@@ -30,8 +29,8 @@ This is a draft for the JSON format used to describe a conference schedule.
                 // list of events
             ]
         }    
-    ]
-}
+]
+
 
 ```
 
