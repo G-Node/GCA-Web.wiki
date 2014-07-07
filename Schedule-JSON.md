@@ -1,6 +1,6 @@
 This is a draft for the JSON format used to describe a conference schedule.
 
-```json
+```javascript
 
 {
     "events" : [
