@@ -51,7 +51,7 @@ Example:
     },
     {
         "title": "Session 1",
-        "subtitle": "Dead people talking",
+        "subtitle": "People talking",
         "tracks": [
             {
                 "title": "Honorfull People",
@@ -59,7 +59,7 @@ Example:
                 "chair": ["Lord Aryn"],
                 "events": [
                     {
-                        "title": "Bealisch warned me",
+                        "title": "Baelisch warned me",
                         "subtitle": "i guess",
                         "start": "14:45",
                         "end": "15:30",
@@ -70,7 +70,7 @@ Example:
                         "abstract": "http://..."
                     },
                     {
-                        "title": "Should not have fucked the girl",
+                        "title": "I've won every battle, but I'm losing this war",
                         "subtitle": null,
                         "start": "15:30",
                         "end": "16:15",
@@ -140,7 +140,7 @@ Example:
         "chair": "Sandor Clegane",
         "events": [
             {
-                "title": "Where do whores go?",
+                "title": "Seems every bad idea has some Lannister after it",
                 "subtitle": "really i am asking you",
                 "start": "14:45",
                 "end": "15:30",
